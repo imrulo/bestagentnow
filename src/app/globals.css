@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --background-start: #0f172a;
+  --background-end: #1e2937;
+  --foreground: #f8fafc;
+  --primary-indigo: #4f46e5;
+  --primary-violet: #7c3aed;
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #34d399;
+}
+
+@theme inline {
+  --color-background: var(--background-start);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: linear-gradient(180deg, var(--background-start) 0%, var(--background-end) 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: rgba(79, 70, 229, 0.5);
+  color: #fff;
+}
+
+:focus-visible {
+  outline-color: var(--accent-cyan);
+}
