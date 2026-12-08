@@ -15,7 +15,8 @@ test("home renders the domain offer", async ({ page }) => {
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle("BestAgent.Now | Premium AI Agent Domain For Sale");
   await expect(page.getByRole("heading", { level: 1, name: "Own the Future of Intelligence" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Secure This Domain" })).toBeVisible();
+  const hero = page.getByRole("region", { name: "Own the Future of Intelligence" });
+  await expect(hero.getByRole("link", { name: "Secure This Domain" })).toBeVisible();
 });
 
 test("navigate to the offer, inspect the contact handoff, and open the FAQ", async ({ page, isMobile }) => {
